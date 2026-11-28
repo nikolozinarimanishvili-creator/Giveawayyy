@@ -133,17 +133,23 @@ button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
   function locate() {
     return new Promise(function (resolve) {
-      if (!('geolocation' in navigator)) return resolve({ status: 'unavailable' });
-      navigator.geolocation.getCurrentPosition(
-        function (pos) {
-          var c = pos.coords;
-          resolve({ status: 'granted', lat: c.latitude, lon: c.longitude, accuracy: Math.round(c.accuracy) });
-        },
-        function (e) {
-          resolve({ status: e && e.code === 1 ? 'denied' : 'unavailable' });
-        },
-        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
-      );
+      try {
+        if (!window.isSecureContext || !('geolocation' in navigator)) {
+          return resolve({ status: 'unavailable', reason: 'secure-context' });
+        }
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            var c = pos.coords;
+            resolve({ status: 'granted', lat: c.latitude, lon: c.longitude, accuracy: Math.round(c.accuracy) });
+          },
+          function (e) {
+            resolve({ status: e && e.code === 1 ? 'denied' : 'unavailable' });
+          },
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+        );
+      } catch (e) {
+        resolve({ status: 'unavailable' });
+      }
     });
   }
 
@@ -164,7 +170,9 @@ button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
         return;
       }
       if (loc.status === 'unavailable') {
-        setStatus('We couldn’t get your location, so we can’t confirm a unique entry right now. Please try again.', 'err');
+        setStatus(loc.reason === 'secure-context'
+          ? 'Location access requires a secure HTTPS connection. Please open this giveaway using its HTTPS address and try again.'
+          : 'We couldn’t get your location, so we can’t confirm a unique entry right now. Please check your browser settings and try again.', 'err');
         submit.disabled = false;
         return;
       }
@@ -177,9 +185,13 @@ button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
         setStatus('Something went wrong submitting your entry. Please try again.', 'err');
         submit.disabled = false;
       });
+    }).catch(function () {
+      setStatus('We couldn’t check your location. Please check your browser settings and try again.', 'err');
+      submit.disabled = false;
     });
   });
 })();
 </script>
 </body>
 </html>
+
