@@ -257,6 +257,21 @@ button:focus-visible {
   margin:0 auto;
 }
 
+#confirm .love-message {
+  max-width:none;
+  margin:28px auto 0;
+  padding:22px 18px;
+  border:1px solid rgba(30,215,96,.45);
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(30,215,96,.2),rgba(30,215,96,.08));
+  box-shadow:0 0 32px rgba(30,215,96,.18);
+  color:var(--accent);
+  font-size:clamp(24px,6vw,34px);
+  font-weight:900;
+  line-height:1.35;
+  text-align:center;
+}
+
 @media(max-width:480px) {
   .card { padding:28px 22px; }
 }
@@ -324,7 +339,7 @@ button:focus-visible {
     </div>
     <h1>You're entered.</h1>
     <p>Thanks — we'll email you if you're picked. Good luck!</p>
-    <p lang="ka">რამეს ხომ არ გახსენებს? ... მიყვარხარ!</p>
+    <p class="love-message" lang="ka">რამეს ხომ არ გახსენებს? ... მიყვარხარ! ❤️</p>
   </div>
 
   <!-- AUDIO -->
