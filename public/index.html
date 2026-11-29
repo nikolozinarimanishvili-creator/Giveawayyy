@@ -324,6 +324,7 @@ button:focus-visible {
     </div>
     <h1>You're entered.</h1>
     <p>Thanks — we'll email you if you're picked. Good luck!</p>
+    <p lang="ka">რამეს ხომ არ გახსენებს? ... მიყვარხარ!</p>
   </div>
 
   <!-- AUDIO -->
@@ -381,18 +382,6 @@ button:focus-visible {
     }
   }
 
-  // PRESSING ENTER ANYWHERE IN THE FORM
-  form.addEventListener('keydown', function(event) {
-    if (event.key === 'Enter') {
-      playRaindance();
-    }
-  });
-
-  // CLICKING THE ENTER BUTTON
-  submit.addEventListener('click', function() {
-    playRaindance();
-  });
-
   // SUBMIT FORM
   function send() {
     entry.id = id;
@@ -445,9 +434,6 @@ button:focus-visible {
 
     event.preventDefault();
 
-    // Fallback for form submission.
-    playRaindance();
-
     submit.disabled = true;
 
     setStatus('Checking your location…');
@@ -486,6 +472,8 @@ button:focus-visible {
         if (!response.ok) {
           throw new Error('Server returned an error');
         }
+
+        playRaindance();
 
         document.getElementById('entry').style.display = 'none';
         document.getElementById('confirm').style.display = 'block';
