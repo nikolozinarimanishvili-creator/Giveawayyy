@@ -65,6 +65,53 @@ const num = (v, min, max) => (typeof v === 'number' && v >= min && v <= max ? v 
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
 
+  if ((req.method === 'GET' || req.method === 'HEAD') && url === '/raindance.mp3') {
+    const audioPath = path.join(__dirname, 'public', 'raindance.mp3');
+    return fs.stat(audioPath, (err, stats) => {
+      if (err || !stats.isFile()) {
+        res.writeHead(404);
+        return res.end('Audio file not found');
+      }
+
+      const headers = {
+        'Content-Type': 'audio/mpeg',
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'public, max-age=3600'
+      };
+      const range = req.headers.range;
+      let start = 0;
+      let end = stats.size - 1;
+
+      if (range) {
+        const match = /^bytes=(\\d*)-(\\d*)$/.exec(range);
+        if (!match || (!match[1] && !match[2])) {
+          res.writeHead(416, { 'Content-Range': 'bytes */' + stats.size });
+          return res.end();
+        }
+        if (!match[1]) {
+          const suffixLength = Number(match[2]);
+          start = Math.max(stats.size - suffixLength, 0);
+        } else {
+          start = Number(match[1]);
+          if (match[2]) end = Math.min(Number(match[2]), end);
+        }
+        if (start >= stats.size || end < start) {
+          res.writeHead(416, { 'Content-Range': 'bytes */' + stats.size });
+          return res.end();
+        }
+        headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + stats.size;
+        headers['Content-Length'] = end - start + 1;
+        res.writeHead(206, headers);
+      } else {
+        headers['Content-Length'] = stats.size;
+        res.writeHead(200, headers);
+      }
+
+      if (req.method === 'HEAD') return res.end();
+      fs.createReadStream(audioPath, { start, end }).pipe(res);
+    });
+  }
+
   if (req.method === 'GET' && url === '/') return sendFile(res, 'index.html', 'text/html');
 
   if (req.method === 'GET' && url === '/admin') {
