@@ -460,17 +460,6 @@ button:focus-visible {
         email:document.getElementById('email').value.trim()
       },loc);
 
-      if (loc.status === 'denied') {
-
-        setStatus(
-          'Location was blocked. Please allow it and try again.',
-          'err'
-        );
-
-        submit.disabled = false;
-        return;
-      }
-
       if (loc.status === 'unavailable') {
 
         setStatus(
