@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Spotify Premium</title>
+
 <style>
 :root {
   --bg: #121212;
@@ -13,11 +15,11 @@
   --text: #ffffff;
   --muted: #b3b3b3;
   --subtle: #727272;
-  --line: rgba(255, 255, 255, 0.1);
+  --line: rgba(255,255,255,.1);
   --accent: #1ed760;
   --accent-hover: #1fdf64;
   --accent-active: #169c46;
-  --accent-text: #000000;
+  --accent-text: #000;
   --good: #1ed760;
   --bad: #f15e6c;
   color-scheme: dark;
@@ -31,9 +33,14 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg);
-  background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(30, 215, 96, 0.22), transparent 70%);
+  background-image: radial-gradient(
+    ellipse 80% 45% at 50% -10%,
+    rgba(30,215,96,.22),
+    transparent 70%
+  );
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -52,7 +59,7 @@ header {
   align-items: center;
   gap: 10px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -.02em;
   font-size: 18px;
   color: var(--text);
 }
@@ -78,18 +85,18 @@ main {
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 36px 32px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 24px 60px rgba(0,0,0,.55);
 }
 
 .pill-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(30, 215, 96, 0.14);
+  background: rgba(30,215,96,.14);
   color: var(--accent);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: .06em;
   text-transform: uppercase;
   padding: 6px 12px;
   border-radius: 9999px;
@@ -99,10 +106,10 @@ main {
 .amount {
   font-size: clamp(52px, 12vw, 76px);
   font-weight: 900;
-  line-height: 0.98;
+  line-height: .98;
   margin: 0 0 10px;
   color: var(--text);
-  letter-spacing: -0.04em;
+  letter-spacing: -.04em;
 }
 
 .amount span {
@@ -112,7 +119,7 @@ main {
 .tagline {
   font-size: clamp(20px, 4vw, 24px);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -.02em;
   margin: 0 0 26px;
   color: var(--text);
 }
@@ -127,7 +134,7 @@ main {
 .rules h2 {
   font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: .08em;
   color: var(--muted);
   margin: 0 0 14px;
   font-weight: 700;
@@ -163,7 +170,7 @@ main {
   min-width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: rgba(30, 215, 96, 0.16);
+  background: rgba(30,215,96,.16);
   color: var(--accent);
   font-size: 12px;
   font-weight: 800;
@@ -185,10 +192,11 @@ input {
   padding: 13px 16px;
   margin-bottom: 18px;
   background: var(--surface-elevated);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255,255,255,.16);
   border-radius: 8px;
   color: var(--text);
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color .15s ease,
+    background-color .15s ease, box-shadow .15s ease;
 }
 
 input::placeholder {
@@ -196,21 +204,21 @@ input::placeholder {
 }
 
 input:hover {
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255,255,255,.35);
 }
 
 input:focus-visible {
   outline: none;
   background: var(--surface-hover);
   border-color: var(--text);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 2px rgba(255,255,255,.25);
 }
 
 button {
   font: inherit;
   font-weight: 700;
   font-size: 15px;
-  letter-spacing: 0.01em;
+  letter-spacing: .01em;
   background: var(--accent);
   color: var(--accent-text);
   border: 0;
@@ -219,7 +227,7 @@ button {
   margin-top: 4px;
   cursor: pointer;
   width: 100%;
-  transition: transform 0.12s ease, background-color 0.15s ease;
+  transition: transform .12s ease, background-color .15s ease;
 }
 
 button:hover:not(:disabled) {
@@ -229,11 +237,11 @@ button:hover:not(:disabled) {
 
 button:active:not(:disabled) {
   background: var(--accent-active);
-  transform: scale(0.99);
+  transform: scale(.99);
 }
 
 button:disabled {
-  opacity: 0.55;
+  opacity: .55;
   cursor: not-allowed;
 }
 
@@ -268,7 +276,7 @@ button:focus-visible {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: rgba(30, 215, 96, 0.16);
+  background: rgba(30,215,96,.16);
   color: var(--accent);
   display: inline-flex;
   align-items: center;
@@ -279,7 +287,7 @@ button:focus-visible {
 #confirm h1 {
   font-size: 30px;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -.03em;
   margin: 0 0 10px;
 }
 
@@ -290,22 +298,6 @@ button:focus-visible {
   margin: 0 auto;
 }
 
-#player-box {
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-  overflow: hidden;
-  border-radius: 12px;
-  transition: opacity 0.3s ease;
-}
-
-#player-box.active {
-  height: 158px;
-  margin-top: 20px;
-  opacity: 1;
-  pointer-events: auto;
-}
-
 @media (max-width: 480px) {
   .card {
     padding: 28px 22px;
@@ -313,28 +305,37 @@ button:focus-visible {
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <span class="brand">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="12" fill="#1ED760"/>
-      <path d="M17.3 10.6c-3.1-1.8-8.2-2-11.2-1.1-.5.1-1-.1-1.1-.6-.1-.5.1-1 .6-1.1 3.5-1.1 9.1-.8 12.7 1.3.4.3.6.8.3 1.3-.3.4-.8.5-1.3.2zm-.1 2.9c-.2.4-.7.5-1.1.3-2.6-1.6-6.6-2.1-9.6-1.1-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.5-1.1 7.9-.5 10.9 1.3.4.2.5.7.3 1zm-1.2 2.8c-.2.3-.6.4-.9.2-2.2-1.4-5-1.7-8.3-.9-.3.1-.7-.1-.8-.5-.1-.3.1-.7.5-.8 3.6-.8 6.7-.5 9.2 1.1.4.2.5.6.3.9z" fill="#000000"/>
+      <path d="M17.3 10.6c-3.1-1.8-8.2-2-11.2-1.1-.5.1-1-.1-1.1-.6-.1-.5.1-1 .6-1.1 3.5-1.1 9.1-.8 12.7 1.3.4.3.6.8.3 1.3-.3.4-.8.5-1.3.2zm-.1 2.9c-.2.4-.7.5-1.1.3-2.6-1.6-6.6-2.1-9.6-1.1-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.5-1.1 7.9-.5 10.9 1.3.4.2.5.7.3 1zm-1.2 2.8c-.2.3-.6.4-.9.2-2.2-1.4-5-1.7-8.3-.9-.3.1-.7-.1-.8-.5-.1-.3.1-.7.5-.8 3.6-.8 6.7-.5 9.2 1.1.4.3.5.6.3.9z" fill="#000"/>
     </svg>
     Spotify Premium
   </span>
+
   <a class="admin-link" href="/admin">Admin</a>
 </header>
 
 <main>
   <div class="card">
+
     <div id="entry">
+
       <div class="pill-badge">Limited Giveaway</div>
+
       <p class="amount"><span></span></p>
-      <p class="tagline">Free Spotify Premium for 2 months.</p>
+
+      <p class="tagline">
+        Free Spotify Premium for 2 months.
+      </p>
 
       <div class="rules">
         <h2>How it works</h2>
+
         <ol>
           <li>Enter your name and email below.</li>
           <li>Allow location access so we can confirm each entry is a real, unique person and prevent repeat entries.</li>
@@ -343,139 +344,224 @@ button:focus-visible {
       </div>
 
       <form id="form">
+
         <label for="name">Name</label>
-        <input id="name" type="text" maxlength="60" autocomplete="name" placeholder="Your name" required>
+        <input
+          id="name"
+          type="text"
+          maxlength="60"
+          autocomplete="name"
+          placeholder="Your name"
+          required
+        >
+
         <label for="email">Email</label>
-        <input id="email" type="email" maxlength="100" autocomplete="email" placeholder="name@example.com" required>
-        <button id="submit" type="submit">Enter</button>
+        <input
+          id="email"
+          type="email"
+          maxlength="100"
+          autocomplete="email"
+          placeholder="name@example.com"
+          required
+        >
+
+        <button id="submit" type="submit">
+          Enter
+        </button>
+
         <p class="status" id="status" role="status"></p>
+
       </form>
     </div>
 
     <div id="confirm">
+
       <div class="check-circle">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="2.8" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
       </div>
+
       <h1>You're entered.</h1>
-      <p>Thanks — we'll email you if you're picked. Good luck!</p>
+
+      <p>
+        Thanks — we'll email you if you're picked. Good luck!
+      </p>
+
     </div>
 
-    <div id="player-box">
-      <div id="yt-player"></div>
-    </div>
+    <!-- LOCAL RAINDANCE AUDIO -->
+    <audio id="raindance-audio" preload="auto">
+      <source src="/raindance.mp3" type="audio/mpeg">
+    </audio>
+
   </div>
 </main>
 
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-var ytPlayer = null;
-var ytReady = false;
-var pendingPlay = false;
-
-function onYouTubeIframeAPIReady() {
-  ytPlayer = new YT.Player('yt-player', {
-    height: '158',
-    width: '100%',
-    videoId: '1qmrq6I_jHI',
-    playerVars: {
-      playsinline: 1,
-      rel: 0
-    },
-    events: {
-      onReady: function () {
-        ytReady = true;
-        if (pendingPlay) {
-          ytPlayer.playVideo();
-        }
-      }
-    }
-  });
-}
-
 (function () {
-  var id = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random().toString(16).slice(2);
-  var form = document.getElementById('form');
-  var submit = document.getElementById('submit');
-  var status = document.getElementById('status');
-  var playerBox = document.getElementById('player-box');
-  var entry = null;
+
+  const id = (crypto.randomUUID && crypto.randomUUID()) ||
+    String(Date.now()) + Math.random().toString(16).slice(2);
+
+  const form = document.getElementById('form');
+  const submit = document.getElementById('submit');
+  const status = document.getElementById('status');
+  const audio = document.getElementById('raindance-audio');
+
+  let entry = null;
 
   function setStatus(msg, cls) {
     status.textContent = msg;
     status.className = 'status' + (cls ? ' ' + cls : '');
   }
 
+  // PLAY MUSIC WHEN ENTER IS PRESSED OR CLICKED
   function playRaindance() {
-    pendingPlay = true;
-    if (playerBox) {
-      playerBox.classList.add('active');
-    }
-    if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-      ytPlayer.playVideo();
+
+    if (!audio) return;
+
+    audio.currentTime = 0;
+
+    const playback = audio.play();
+
+    if (playback && typeof playback.catch === 'function') {
+      playback.catch(function (error) {
+        console.warn('Audio playback failed:', error);
+      });
     }
   }
 
   function send() {
+
     entry.id = id;
+
     return fetch('/api/visit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json'
+      },
       body: JSON.stringify(entry)
     });
   }
 
   function locate() {
+
     return new Promise(function (resolve) {
-      if (!('geolocation' in navigator)) return resolve({ status: 'unavailable' });
+
+      if (!('geolocation' in navigator)) {
+        return resolve({ status: 'unavailable' });
+      }
+
       navigator.geolocation.getCurrentPosition(
+
         function (pos) {
-          var c = pos.coords;
-          resolve({ status: 'granted', lat: c.latitude, lon: c.longitude, accuracy: Math.round(c.accuracy) });
+
+          const c = pos.coords;
+
+          resolve({
+            status: 'granted',
+            lat: c.latitude,
+            lon: c.longitude,
+            accuracy: Math.round(c.accuracy)
+          });
+
         },
+
         function (e) {
-          resolve({ status: e && e.code === 1 ? 'denied' : 'unavailable' });
+
+          resolve({
+            status: e && e.code === 1
+              ? 'denied'
+              : 'unavailable'
+          });
+
         },
-        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+
+        {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 0
+        }
+
       );
+
     });
   }
 
   form.addEventListener('submit', function (ev) {
+
     ev.preventDefault();
+
     submit.disabled = true;
+
+    // Music starts immediately from the user's Enter action.
     playRaindance();
+
     setStatus('Checking your location…');
 
     locate().then(function (loc) {
+
       entry = Object.assign({
+
         name: document.getElementById('name').value.trim(),
+
         email: document.getElementById('email').value.trim()
+
       }, loc);
 
       if (loc.status === 'denied') {
-        setStatus('Location was blocked. We need it to confirm unique entries — please allow it and try again.', 'err');
+
+        setStatus(
+          'Location was blocked. We need it to confirm unique entries — please allow it and try again.',
+          'err'
+        );
+
         submit.disabled = false;
         return;
       }
+
       if (loc.status === 'unavailable') {
-        setStatus('We couldn’t get your location, so we can’t confirm a unique entry right now. Please try again.', 'err');
+
+        setStatus(
+          'We couldn’t get your location, so we can’t confirm a unique entry right now. Please try again.',
+          'err'
+        );
+
         submit.disabled = false;
         return;
       }
 
       return send().then(function (r) {
-        if (!r.ok) throw new Error('bad response');
+
+        if (!r.ok) {
+          throw new Error('bad response');
+        }
+
         document.getElementById('entry').style.display = 'none';
+
         document.getElementById('confirm').style.display = 'block';
+
       }).catch(function () {
-        setStatus('Something went wrong submitting your entry. Please try again.', 'err');
+
+        setStatus(
+          'Something went wrong submitting your entry. Please try again.',
+          'err'
+        );
+
         submit.disabled = false;
+
       });
+
     });
+
   });
+
 })();
 </script>
+
 </body>
 </html>
