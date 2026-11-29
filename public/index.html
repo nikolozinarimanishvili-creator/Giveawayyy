@@ -2,306 +2,263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Spotify Premium</title>
 
 <style>
 :root {
-  --bg: #121212;
-  --surface: #181818;
-  --surface-elevated: #242424;
-  --surface-hover: #2a2a2a;
-  --text: #ffffff;
-  --muted: #b3b3b3;
-  --subtle: #727272;
-  --line: rgba(255,255,255,.1);
-  --accent: #1ed760;
-  --accent-hover: #1fdf64;
-  --accent-active: #169c46;
-  --accent-text: #000;
-  --good: #1ed760;
-  --bad: #f15e6c;
-  color-scheme: dark;
+  --bg:#121212;
+  --surface:#181818;
+  --surface-elevated:#242424;
+  --surface-hover:#2a2a2a;
+  --text:#fff;
+  --muted:#b3b3b3;
+  --subtle:#727272;
+  --line:rgba(255,255,255,.1);
+  --accent:#1ed760;
+  --accent-hover:#1fdf64;
+  --accent-active:#169c46;
+  --bad:#f15e6c;
+  color-scheme:dark;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--bg);
-  background-image: radial-gradient(
-    ellipse 80% 45% at 50% -10%,
-    rgba(30,215,96,.22),
-    transparent 70%
-  );
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  margin:0;
+  min-height:100vh;
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse 80% 45% at 50% -10%,rgba(30,215,96,.22),transparent 70%);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
 }
 
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 20px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  max-width:1120px;
+  margin:0 auto;
+  padding:20px 24px;
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  letter-spacing: -.02em;
-  font-size: 18px;
-  color: var(--text);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  font-size:18px;
 }
 
 .brand svg {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
+  width:32px;
+  height:32px;
 }
 
-.admin-link {
-  display: none;
-}
+.admin-link { display:none; }
 
 main {
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 24px 20px 72px;
+  max-width:500px;
+  margin:0 auto;
+  padding:24px 20px 72px;
 }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 36px 32px;
-  box-shadow: 0 24px 60px rgba(0,0,0,.55);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:36px 32px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
 }
 
 .pill-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(30,215,96,.14);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  padding: 6px 12px;
-  border-radius: 9999px;
-  margin-bottom: 18px;
+  display:inline-flex;
+  background:rgba(30,215,96,.14);
+  color:var(--accent);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:6px 12px;
+  border-radius:9999px;
+  margin-bottom:18px;
 }
 
 .amount {
-  font-size: clamp(52px, 12vw, 76px);
-  font-weight: 900;
-  line-height: .98;
-  margin: 0 0 10px;
-  color: var(--text);
-  letter-spacing: -.04em;
+  font-size:clamp(52px,12vw,76px);
+  font-weight:900;
+  line-height:.98;
+  margin:0 0 10px;
 }
 
-.amount span {
-  color: var(--accent);
-}
+.amount span { color:var(--accent); }
 
 .tagline {
-  font-size: clamp(20px, 4vw, 24px);
-  font-weight: 700;
-  letter-spacing: -.02em;
-  margin: 0 0 26px;
-  color: var(--text);
+  font-size:clamp(20px,4vw,24px);
+  font-weight:700;
+  letter-spacing:-.02em;
+  margin:0 0 26px;
 }
 
 .rules {
-  background: var(--surface-elevated);
-  border-radius: 12px;
-  padding: 20px 22px;
-  margin: 0 0 28px;
+  background:var(--surface-elevated);
+  border-radius:12px;
+  padding:20px 22px;
+  margin-bottom:28px;
 }
 
 .rules h2 {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  color: var(--muted);
-  margin: 0 0 14px;
-  font-weight: 700;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--muted);
+  margin:0 0 14px;
 }
 
 .rules ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  counter-reset: steps;
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:steps;
 }
 
 .rules li {
-  counter-increment: steps;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 14px;
-  color: var(--text);
-  margin-bottom: 12px;
-  line-height: 1.45;
+  counter-increment:steps;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:14px;
+  margin-bottom:12px;
+  line-height:1.45;
 }
 
-.rules li:last-child {
-  margin-bottom: 0;
-}
+.rules li:last-child { margin-bottom:0; }
 
 .rules li::before {
-  content: counter(steps);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(30,215,96,.16);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 800;
-  margin-top: 1px;
+  content:counter(steps);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:22px;
+  height:22px;
+  border-radius:50%;
+  background:rgba(30,215,96,.16);
+  color:var(--accent);
+  font-size:12px;
+  font-weight:800;
 }
 
 label {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0 0 8px;
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:8px;
 }
 
 input {
-  font: inherit;
-  font-size: 15px;
-  width: 100%;
-  padding: 13px 16px;
-  margin-bottom: 18px;
-  background: var(--surface-elevated);
-  border: 1px solid rgba(255,255,255,.16);
-  border-radius: 8px;
-  color: var(--text);
-  transition: border-color .15s ease,
-    background-color .15s ease, box-shadow .15s ease;
+  font:inherit;
+  font-size:15px;
+  width:100%;
+  padding:13px 16px;
+  margin-bottom:18px;
+  background:var(--surface-elevated);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:8px;
+  color:var(--text);
 }
 
-input::placeholder {
-  color: var(--subtle);
-}
-
-input:hover {
-  border-color: rgba(255,255,255,.35);
-}
+input::placeholder { color:var(--subtle); }
 
 input:focus-visible {
-  outline: none;
-  background: var(--surface-hover);
-  border-color: var(--text);
-  box-shadow: 0 0 0 2px rgba(255,255,255,.25);
+  outline:none;
+  background:var(--surface-hover);
+  border-color:var(--text);
+  box-shadow:0 0 0 2px rgba(255,255,255,.25);
 }
 
 button {
-  font: inherit;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: .01em;
-  background: var(--accent);
-  color: var(--accent-text);
-  border: 0;
-  border-radius: 9999px;
-  padding: 15px 28px;
-  margin-top: 4px;
-  cursor: pointer;
-  width: 100%;
-  transition: transform .12s ease, background-color .15s ease;
+  font:inherit;
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:.01em;
+  background:var(--accent);
+  color:#000;
+  border:0;
+  border-radius:9999px;
+  padding:15px 28px;
+  margin-top:4px;
+  cursor:pointer;
+  width:100%;
+  transition:transform .12s ease,background-color .15s ease;
 }
 
 button:hover:not(:disabled) {
-  background: var(--accent-hover);
-  transform: scale(1.02);
+  background:var(--accent-hover);
+  transform:scale(1.02);
 }
 
 button:active:not(:disabled) {
-  background: var(--accent-active);
-  transform: scale(.99);
+  background:var(--accent-active);
+  transform:scale(.99);
 }
 
 button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
+  opacity:.55;
+  cursor:not-allowed;
 }
 
 button:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 3px;
+  outline:2px solid white;
+  outline-offset:3px;
 }
 
 .status {
-  font-size: 13px;
-  font-weight: 500;
-  margin: 14px 0 0;
-  text-align: center;
-  min-height: 20px;
+  font-size:13px;
+  margin:14px 0 0;
+  text-align:center;
+  min-height:20px;
 }
 
-.status.err {
-  color: var(--bad);
-}
-
-.status.ok {
-  color: var(--good);
-}
+.status.err { color:var(--bad); }
+.status.ok { color:var(--accent); }
 
 #confirm {
-  display: none;
-  text-align: center;
-  padding: 28px 8px 8px;
+  display:none;
+  text-align:center;
+  padding:28px 8px 8px;
 }
 
 .check-circle {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: rgba(30,215,96,.16);
-  color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:rgba(30,215,96,.16);
+  color:var(--accent);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:18px;
 }
 
 #confirm h1 {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -.03em;
-  margin: 0 0 10px;
+  font-size:30px;
+  font-weight:800;
+  margin:0 0 10px;
 }
 
 #confirm p {
-  color: var(--muted);
-  font-size: 15px;
-  max-width: 38ch;
-  margin: 0 auto;
+  color:var(--muted);
+  font-size:15px;
+  max-width:38ch;
+  margin:0 auto;
 }
 
-@media (max-width: 480px) {
-  .card {
-    padding: 28px 22px;
-  }
+@media(max-width:480px) {
+  .card { padding:28px 22px; }
 }
 </style>
 </head>
@@ -321,88 +278,64 @@ button:focus-visible {
 </header>
 
 <main>
-  <div class="card">
+<div class="card">
 
-    <div id="entry">
+  <div id="entry">
 
-      <div class="pill-badge">Limited Giveaway</div>
+    <div class="pill-badge">Limited Giveaway</div>
 
-      <p class="amount"><span></span></p>
+    <p class="amount"><span></span></p>
 
-      <p class="tagline">
-        Free Spotify Premium for 2 months.
-      </p>
+    <p class="tagline">Free Spotify Premium for 2 months.</p>
 
-      <div class="rules">
-        <h2>How it works</h2>
-
-        <ol>
-          <li>Enter your name and email below.</li>
-          <li>Allow location access so we can confirm each entry is a real, unique person and prevent repeat entries.</li>
-          <li>We'll email you &lt;33</li>
-        </ol>
-      </div>
-
-      <form id="form">
-
-        <label for="name">Name</label>
-        <input
-          id="name"
-          type="text"
-          maxlength="60"
-          autocomplete="name"
-          placeholder="Your name"
-          required
-        >
-
-        <label for="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          maxlength="100"
-          autocomplete="email"
-          placeholder="name@example.com"
-          required
-        >
-
-        <button id="submit" type="submit">
-          Enter
-        </button>
-
-        <p class="status" id="status" role="status"></p>
-
-      </form>
+    <div class="rules">
+      <h2>How it works</h2>
+      <ol>
+        <li>Enter your name and email below.</li>
+        <li>Allow location access so we can confirm each entry is a real, unique person and prevent repeat entries.</li>
+        <li>We'll email you &lt;33</li>
+      </ol>
     </div>
 
-    <div id="confirm">
+    <form id="form">
 
-      <div class="check-circle">
-        <svg width="28" height="28" viewBox="0 0 24 24"
-          fill="none" stroke="currentColor"
-          stroke-width="2.8" stroke-linecap="round"
-          stroke-linejoin="round" aria-hidden="true">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </div>
+      <label for="name">Name</label>
+      <input id="name" type="text" maxlength="60"
+        autocomplete="name" placeholder="Your name" required>
 
-      <h1>You're entered.</h1>
+      <label for="email">Email</label>
+      <input id="email" type="email" maxlength="100"
+        autocomplete="email" placeholder="name@example.com" required>
 
-      <p>
-        Thanks — we'll email you if you're picked. Good luck!
-      </p>
+      <button id="submit" type="submit">Enter</button>
 
-    </div>
+      <p class="status" id="status" role="status"></p>
 
-    <!-- LOCAL RAINDANCE AUDIO -->
-    <audio id="raindance-audio" preload="auto">
-      <source src="/raindance.mp3" type="audio/mpeg">
-    </audio>
-
+    </form>
   </div>
+
+  <div id="confirm">
+    <div class="check-circle">
+      <svg width="28" height="28" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h1>You're entered.</h1>
+    <p>Thanks — we'll email you if you're picked. Good luck!</p>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="raindance-audio" preload="auto">
+    <source src="/raindance.mp3" type="audio/mpeg">
+  </audio>
+
+</div>
 </main>
 
 <script>
-(function () {
+(function() {
 
   const id = (crypto.randomUUID && crypto.randomUUID()) ||
     String(Date.now()) + Math.random().toString(16).slice(2);
@@ -414,109 +347,122 @@ button:focus-visible {
 
   let entry = null;
 
-  function setStatus(msg, cls) {
-    status.textContent = msg;
+  function setStatus(message, cls) {
+    status.textContent = message;
     status.className = 'status' + (cls ? ' ' + cls : '');
   }
 
-  // PLAY MUSIC WHEN ENTER IS PRESSED OR CLICKED
+  // PLAY AUDIO
   function playRaindance() {
 
-    if (!audio) return;
+    if (!audio) {
+      console.error('Audio element not found!');
+      return;
+    }
+
+    // Avoid restarting if the keyboard event and button click
+    // happen as part of the same submission.
+    if (!audio.paused && !audio.ended) {
+      return;
+    }
 
     audio.currentTime = 0;
 
     const playback = audio.play();
 
     if (playback && typeof playback.catch === 'function') {
-      playback.catch(function (error) {
-        console.warn('Audio playback failed:', error);
+      playback.catch(function(error) {
+        console.error('Raindance playback failed:', error);
+        setStatus(
+          'Audio could not play. Please check the MP3 file.',
+          'err'
+        );
       });
     }
   }
 
-  function send() {
+  // PRESSING ENTER ANYWHERE IN THE FORM
+  form.addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      playRaindance();
+    }
+  });
 
+  // CLICKING THE ENTER BUTTON
+  submit.addEventListener('click', function() {
+    playRaindance();
+  });
+
+  // SUBMIT FORM
+  function send() {
     entry.id = id;
 
     return fetch('/api/visit', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(entry)
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(entry)
     });
   }
 
   function locate() {
-
-    return new Promise(function (resolve) {
+    return new Promise(function(resolve) {
 
       if (!('geolocation' in navigator)) {
-        return resolve({ status: 'unavailable' });
+        return resolve({status:'unavailable'});
       }
 
       navigator.geolocation.getCurrentPosition(
 
-        function (pos) {
-
+        function(pos) {
           const c = pos.coords;
 
           resolve({
-            status: 'granted',
-            lat: c.latitude,
-            lon: c.longitude,
-            accuracy: Math.round(c.accuracy)
+            status:'granted',
+            lat:c.latitude,
+            lon:c.longitude,
+            accuracy:Math.round(c.accuracy)
           });
-
         },
 
-        function (e) {
-
+        function(e) {
           resolve({
-            status: e && e.code === 1
+            status:e && e.code === 1
               ? 'denied'
               : 'unavailable'
           });
-
         },
 
         {
-          enableHighAccuracy: true,
-          timeout: 15000,
-          maximumAge: 0
+          enableHighAccuracy:true,
+          timeout:15000,
+          maximumAge:0
         }
-
       );
-
     });
   }
 
-  form.addEventListener('submit', function (ev) {
+  form.addEventListener('submit', function(event) {
 
-    ev.preventDefault();
+    event.preventDefault();
+
+    // Fallback for form submission.
+    playRaindance();
 
     submit.disabled = true;
 
-    // Music starts immediately from the user's Enter action.
-    playRaindance();
-
     setStatus('Checking your location…');
 
-    locate().then(function (loc) {
+    locate().then(function(loc) {
 
       entry = Object.assign({
-
-        name: document.getElementById('name').value.trim(),
-
-        email: document.getElementById('email').value.trim()
-
-      }, loc);
+        name:document.getElementById('name').value.trim(),
+        email:document.getElementById('email').value.trim()
+      },loc);
 
       if (loc.status === 'denied') {
 
         setStatus(
-          'Location was blocked. We need it to confirm unique entries — please allow it and try again.',
+          'Location was blocked. Please allow it and try again.',
           'err'
         );
 
@@ -527,7 +473,7 @@ button:focus-visible {
       if (loc.status === 'unavailable') {
 
         setStatus(
-          'We couldn’t get your location, so we can’t confirm a unique entry right now. Please try again.',
+          'We couldn’t get your location. Please try again.',
           'err'
         );
 
@@ -535,17 +481,18 @@ button:focus-visible {
         return;
       }
 
-      return send().then(function (r) {
+      return send().then(function(response) {
 
-        if (!r.ok) {
-          throw new Error('bad response');
+        if (!response.ok) {
+          throw new Error('Server returned an error');
         }
 
         document.getElementById('entry').style.display = 'none';
-
         document.getElementById('confirm').style.display = 'block';
 
-      }).catch(function () {
+      }).catch(function(error) {
+
+        console.error('Submission error:',error);
 
         setStatus(
           'Something went wrong submitting your entry. Please try again.',
@@ -553,11 +500,24 @@ button:focus-visible {
         );
 
         submit.disabled = false;
-
       });
+
+    }).catch(function(error) {
+
+      console.error(error);
+
+      setStatus('Something went wrong. Please try again.','err');
+      submit.disabled = false;
 
     });
 
+  });
+
+  // Detect a missing or inaccessible MP3.
+  audio.addEventListener('error', function() {
+    console.error(
+      'Could not load /raindance.mp3. Check the public folder and filename.'
+    );
   });
 
 })();
