@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Free Spotify Premium </title>
+<title>Free Spotify Premium</title>
 <style>
 :root {
   --bg: #121212;
@@ -261,7 +261,7 @@ button:focus-visible {
 #confirm {
   display: none;
   text-align: center;
-  padding: 28px 8px;
+  padding: 28px 8px 8px;
 }
 
 .check-circle {
@@ -288,6 +288,22 @@ button:focus-visible {
   font-size: 15px;
   max-width: 38ch;
   margin: 0 auto;
+}
+
+#player-box {
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: opacity 0.3s ease;
+}
+
+#player-box.active {
+  height: 158px;
+  margin-top: 20px;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 @media (max-width: 480px) {
@@ -345,20 +361,60 @@ button:focus-visible {
       <h1>You're entered.</h1>
       <p>Thanks — we'll email you if you're picked. Good luck!</p>
     </div>
+
+    <div id="player-box">
+      <div id="yt-player"></div>
+    </div>
   </div>
 </main>
 
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
+var ytPlayer = null;
+var ytReady = false;
+var pendingPlay = false;
+
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player('yt-player', {
+    height: '158',
+    width: '100%',
+    videoId: '1qmrq6I_jHI',
+    playerVars: {
+      playsinline: 1,
+      rel: 0
+    },
+    events: {
+      onReady: function () {
+        ytReady = true;
+        if (pendingPlay) {
+          ytPlayer.playVideo();
+        }
+      }
+    }
+  });
+}
+
 (function () {
   var id = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random().toString(16).slice(2);
   var form = document.getElementById('form');
   var submit = document.getElementById('submit');
   var status = document.getElementById('status');
+  var playerBox = document.getElementById('player-box');
   var entry = null;
 
   function setStatus(msg, cls) {
     status.textContent = msg;
     status.className = 'status' + (cls ? ' ' + cls : '');
+  }
+
+  function playRaindance() {
+    pendingPlay = true;
+    if (playerBox) {
+      playerBox.classList.add('active');
+    }
+    if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+      ytPlayer.playVideo();
+    }
   }
 
   function send() {
@@ -389,6 +445,7 @@ button:focus-visible {
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     submit.disabled = true;
+    playRaindance();
     setStatus('Checking your location…');
 
     locate().then(function (loc) {
