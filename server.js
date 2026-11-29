@@ -83,7 +83,7 @@ const server = http.createServer((req, res) => {
       let end = stats.size - 1;
 
       if (range) {
-        const match = /^bytes=(\\d*)-(\\d*)$/.exec(range);
+        const match = /^bytes=(\d*)-(\d*)$/.exec(range);
         if (!match || (!match[1] && !match[2])) {
           res.writeHead(416, { 'Content-Range': 'bytes */' + stats.size });
           return res.end();
