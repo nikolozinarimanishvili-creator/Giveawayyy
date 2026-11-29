@@ -3,109 +3,348 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>$500 Cash Giveaway</title>
+<title>Free Spotify Premium — $500 Giveaway</title>
 <style>
 :root {
-  --bg: #0b1726; --surface: #101f32; --surface-2: #142942; --text: #eef3f8; --muted: #8fa3bb;
-  --line: #22374f; --accent: #d6ad42; --accent-text: #19130a; --good: #4fd19a; --bad: #ff8d7d;
+  --bg: #121212;
+  --surface: #181818;
+  --surface-elevated: #242424;
+  --surface-hover: #2a2a2a;
+  --text: #ffffff;
+  --muted: #b3b3b3;
+  --subtle: #727272;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #1ed760;
+  --accent-hover: #1fdf64;
+  --accent-active: #169c46;
+  --accent-text: #000000;
+  --good: #1ed760;
+  --bad: #f15e6c;
   color-scheme: dark;
 }
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f6f3ea; --surface: #ffffff; --surface-2: #fbf8ef; --text: #1c1812; --muted: #6b6354;
-    --line: #e2dac7; --accent: #a97d16; --accent-text: #fffaf0; --good: #0f6b4f; --bad: #a3261f;
-    color-scheme: light;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(30, 215, 96, 0.22), transparent 70%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.brand svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.admin-link {
+  display: none;
+}
+
+main {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(30, 215, 96, 0.14);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  margin-bottom: 18px;
+}
+
+.amount {
+  font-size: clamp(52px, 12vw, 76px);
+  font-weight: 900;
+  line-height: 0.98;
+  margin: 0 0 10px;
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+
+.amount span {
+  color: var(--accent);
+}
+
+.tagline {
+  font-size: clamp(20px, 4vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 26px;
+  color: var(--text);
+}
+
+.rules {
+  background: var(--surface-elevated);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin: 0 0 28px;
+}
+
+.rules h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 14px;
+  font-weight: 700;
+}
+
+.rules ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: steps;
+}
+
+.rules li {
+  counter-increment: steps;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+
+.rules li:last-child {
+  margin-bottom: 0;
+}
+
+.rules li::before {
+  content: counter(steps);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(30, 215, 96, 0.16);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 1px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+input {
+  font: inherit;
+  font-size: 15px;
+  width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  background: var(--surface-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: var(--text);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder {
+  color: var(--subtle);
+}
+
+input:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+input:focus-visible {
+  outline: none;
+  background: var(--surface-hover);
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 0;
+  border-radius: 9999px;
+  padding: 15px 28px;
+  margin-top: 4px;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: scale(1.02);
+}
+
+button:active:not(:disabled) {
+  background: var(--accent-active);
+  transform: scale(0.99);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.status {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 14px 0 0;
+  text-align: center;
+  min-height: 20px;
+}
+
+.status.err {
+  color: var(--bad);
+}
+
+.status.ok {
+  color: var(--good);
+}
+
+#confirm {
+  display: none;
+  text-align: center;
+  padding: 28px 8px;
+}
+
+.check-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(30, 215, 96, 0.16);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+#confirm h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+}
+
+#confirm p {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 38ch;
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 22px;
   }
 }
-*, *::before, *::after { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font-family: "Iowan Old Style", "Georgia", "Times New Roman", serif;
-  line-height: 1.6;
-}
-.sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-header {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 18px 24px; border-bottom: 1px solid var(--line);
-}
-header .brand { font-family: system-ui, sans-serif; font-weight: 700; letter-spacing: 0.02em; font-size: 14px; color: var(--muted); }
-header a { color: var(--accent); text-decoration: none; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 600; }
-
-main { max-width: 620px; margin: 0 auto; padding: 56px 24px 72px; }
-
-.amount { font-size: clamp(56px, 13vw, 96px); font-weight: 600; line-height: 1; margin: 0 0 6px; color: var(--accent); letter-spacing: -0.01em; }
-.tagline { font-size: clamp(20px, 4vw, 26px); margin: 0 0 24px; }
-p.lede { font-family: system-ui, sans-serif; color: var(--muted); font-size: 16px; max-width: 54ch; margin: 0 0 32px; }
-
-.rules { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 24px 28px; margin: 0 0 32px; font-family: system-ui, sans-serif; }
-.rules h2 { font-family: inherit; font-size: 13px; text-transform: none; letter-spacing: 0.02em; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
-.rules ol { margin: 0; padding-left: 20px; color: var(--text); font-size: 15px; }
-.rules li { margin-bottom: 8px; }
-.rules li:last-child { margin-bottom: 0; }
-
-.why { font-family: system-ui, sans-serif; font-size: 14px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 14px; margin: 0 0 32px; }
-
-label { display: block; font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
-input {
-  font: inherit; font-family: system-ui, sans-serif; font-size: 15px;
-  width: 100%; padding: 12px 14px; margin-bottom: 18px;
-  background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; color: var(--text);
-}
-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-button {
-  font: inherit; font-family: system-ui, sans-serif; font-weight: 600; font-size: 15px;
-  background: var(--accent); color: var(--accent-text); border: 0; border-radius: 4px;
-  padding: 14px 24px; cursor: pointer; width: 100%;
-}
-button:disabled { opacity: 0.5; cursor: not-allowed; }
-button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-
-.status { font-family: system-ui, sans-serif; font-size: 14px; margin-top: 14px; }
-.status.err { color: var(--bad); }
-.status.ok { color: var(--good); }
-
-#confirm { display: none; text-align: center; padding: 40px 0; }
-#confirm h1 { font-size: 32px; margin: 0 0 12px; }
-#confirm p { font-family: system-ui, sans-serif; color: var(--muted); max-width: 46ch; margin: 0 auto; }
 </style>
 </head>
 <body>
 
 <header>
-  <span class="brand">Free Spotify Premium</span>
-  <a href="/admin">Admin</a>
+  <span class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="12" fill="#1ED760"/>
+      <path d="M17.3 10.6c-3.1-1.8-8.2-2-11.2-1.1-.5.1-1-.1-1.1-.6-.1-.5.1-1 .6-1.1 3.5-1.1 9.1-.8 12.7 1.3.4.3.6.8.3 1.3-.3.4-.8.5-1.3.2zm-.1 2.9c-.2.4-.7.5-1.1.3-2.6-1.6-6.6-2.1-9.6-1.1-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.5-1.1 7.9-.5 10.9 1.3.4.2.5.7.3 1zm-1.2 2.8c-.2.3-.6.4-.9.2-2.2-1.4-5-1.7-8.3-.9-.3.1-.7-.1-.8-.5-.1-.3.1-.7.5-.8 3.6-.8 6.7-.5 9.2 1.1.4.2.5.6.3.9z" fill="#000000"/>
+    </svg>
+    Spotify Premium
+  </span>
+  <a class="admin-link" href="/admin">Admin</a>
 </header>
 
 <main>
-  <div id="entry">
-    <p class="amount">$500</p>
-    <p class="tagline">Free spotify premium for 2 months.</p>
-    <p class="lede"></p>
+  <div class="card">
+    <div id="entry">
+      <div class="pill-badge">Limited Giveaway</div>
+      <p class="amount"><span>$</span>500</p>
+      <p class="tagline">Free Spotify Premium for 2 months.</p>
 
-    <div class="rules">
-      <h2>How it works</h2>
-      <ol>
-        <li>Enter your name and email below.</li>
-        <li>Allow location access so we can confirm each entry is a real, unique person and prevent repeat entries.</li>
-        <li>We'll email you <33</li>
-      </ol>
+      <div class="rules">
+        <h2>How it works</h2>
+        <ol>
+          <li>Enter your name and email below.</li>
+          <li>Allow location access so we can confirm each entry is a real, unique person and prevent repeat entries.</li>
+          <li>We'll email you &lt;33</li>
+        </ol>
+      </div>
+
+      <form id="form">
+        <label for="name">Name</label>
+        <input id="name" type="text" maxlength="60" autocomplete="name" placeholder="Your name" required>
+        <label for="email">Email</label>
+        <input id="email" type="email" maxlength="100" autocomplete="email" placeholder="name@example.com" required>
+        <button id="submit" type="submit">Enter</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
     </div>
 
-    <p class="why"></p>
-
-    <form id="form">
-      <label for="name">Name</label>
-      <input id="name" type="text" maxlength="60" autocomplete="name" required>
-      <label for="email">Email</label>
-      <input id="email" type="email" maxlength="100" autocomplete="email" required>
-      <button id="submit" type="submit">Enter</button>
-      <p class="status" id="status" role="status"></p>
-    </form>
-  </div>
-
-  <div id="confirm">
-    <h1>You're entered.</h1>
-    <p>Thanks — we'll email you if you're picked. Good luck!</p>
+    <div id="confirm">
+      <div class="check-circle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h1>You're entered.</h1>
+      <p>Thanks — we'll email you if you're picked. Good luck!</p>
+    </div>
   </div>
 </main>
 
